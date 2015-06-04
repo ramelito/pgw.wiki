@@ -24,7 +24,7 @@ The solution does not look ugly. It uses well known protocol, has physical separ
 
 ## PGW VNF
 
-The way domain names  becomes prefixes before to be announced to peers was not considered in previous part. Nevertheless this is one of a key point of a solution named payment gateway virtual network function. Naturally there is no magic, prefixes come from DNS A records and then programmed into Linux iptables (2). Comparing to 'BGP'-enabled solution traffic processing occur in the VM rather than on a BNG. The only action BNG should perform is to send packets to VNF. There might be several options, e.g. next-hop or next-interface action. Refer to the diagram below, showing packet flows.
+The way domain names  become prefixes before to be announced to peers was not considered in previous part. Nevertheless, this is one of a key point of a solution named payment gateway virtual network function. Naturally there is no magic, prefixes come from DNS A records and then programmed into Linux iptables (2). Comparing to 'BGP'-enabled solution traffic processing occur in the VM rather than on a BNG. The only action BNG should perform is to send packets to VNF. There might be several options, e.g. next-hop or next-interface action. Refer to the diagram below, showing packet flows.
 
 ```
                                                NFV-O                   
@@ -53,7 +53,7 @@ The way domain names  becomes prefixes before to be announced to peers was not c
 ```
 PGW VNF has 3 network interfaces. Inbound interface (eth1), outbound interface (eth2) and management interface eth0. Management interface is used to peer with [NFV-O] (1), subscriber traffic is supposed to arrive on eth1 (3) and eth2 is an interface to the next VNF or Internet. 
 
-To handle web traffic not destined for payment gateways PGW VNF uses destination NAT and transparently redirects it to the web-server (5). The web-server may be either local or remote. In case of remote one the local web-server have to be configured to return HTTP code 302 for URL redirection (6). Subscriber receives (7) new URL and lands on a service provider portal page.
+To handle web traffic that is not destined for payment gateways PGW VNF uses destination NAT and transparently redirects it to the web-server (5). The web-server may be either local or remote. In case of remote one the local web-server have to be configured to return HTTP code 302 for URL redirection (6). Subscriber receives (7) new URL and lands on a service provider portal page.
 
 Packets destined to the DNS or payment gateways (4) are accepted and forwarded from eth1 to eth2 for further processing. 
 
